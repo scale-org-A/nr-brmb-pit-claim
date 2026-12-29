@@ -1,0 +1,22 @@
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"extends": [
+		"local>bcgov/renovate-config"
+	],
+	"baseBranchPatterns": [
+		"feature/renovate"
+	],
+	"prConcurrentLimit": 5,
+	"timezone": "Canada/Pacific",
+	"packageRules": [
+		{
+			"automerge": false,
+			"matchPackageNames": [
+				"*"
+			],
+			"schedule": [
+				"* * * * 0,6"
+			]
+		}
+	]
+}

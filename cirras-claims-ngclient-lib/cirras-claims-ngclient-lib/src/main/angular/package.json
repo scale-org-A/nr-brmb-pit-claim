@@ -1,0 +1,33 @@
+{
+  "name": "cirras-claims-api",
+  "version": "2.5.1-SNAPSHOT",
+  "scripts": {
+    "version-now": "node -pe 'require(\"projects/cirras-claims-api/package.json\").version'",
+    "version-rc": "cd projects/cirras-claims-api && npm version prerelease --preid=rc",
+    "version-patch": "cd projects/cirras-claims-api && npm version patch",
+    "version-minor": "cd projects/cirras-claims-api && npm version minor",
+    "version-major": "cd projects/cirras-claims-api && npm version major",
+    "generate": "java -jar src/openapi/openapi-generator-cli.jar generate -i src/swagger/swagger.json -g typescript-angular -c src/swagger/swagger-config.json -o projects/cirras-claims-api/generated 2>&1",
+    "build": "ng build --configuration production cirras-claims-api",
+    "publish-lib": "cd dist/cirras-claims-api && npm publish --loglevel silly",
+    "version-maven": "cross-env npm version $mvn_prj_vrsn.$jenkins_build --prefix=projects/cirras-claims-api --allow-same-version",
+    "mavenbuild": "npm run version-maven && npm run generate && npm run build && npm run publish-lib"
+  },
+  "private": true,
+  "devDependencies": {
+    "@angular-devkit/build-angular": "19.2.19",
+    "@angular/build": "19.2.19",
+    "@angular/cli": "19.2.19",
+    "@angular/common": "19.2.14",
+    "@angular/compiler": "19.2.14",
+    "@angular/compiler-cli": "19.2.14",
+    "@angular/core": "19.2.14",
+    "cross-env": "7.0.2",
+    "ng-packagr": "19.2.2",
+    "rxjs": "7.8.1",
+    "typescript": "5.6"
+  },
+  "dependencies": {
+    "zone.js": "0.15.1"
+  }
+}

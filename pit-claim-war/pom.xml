@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>ca.bc.gov.mal.pit.claim</groupId>
+	<artifactId>pit-claim-war-parent</artifactId>
+	<version>2.5.1</version>
+	<packaging>pom</packaging>
+	<name>pit-claim-war-parent</name>
+	<modules>
+		<module>pit-claim-ear</module>
+		<module>pit-claim-war</module>
+	</modules>
+	<properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<java-source-version>21</java-source-version>
+		<java-target-version>21</java-target-version>
+	</properties>
+
+	<distributionManagement>
+		<repository>
+			<id>openshift-releases</id>
+			<url>${RELEASE_URL}</url>
+		</repository>
+		<snapshotRepository>
+			<id>openshift-snapshots</id>
+			<url>${SNAPSHOT_URL}</url>
+		</snapshotRepository>
+	</distributionManagement>
+ 
+	<dependencyManagement>
+		<dependencies>
+
+			<dependency>
+				<groupId>jakarta.xml.bind</groupId>
+				<artifactId>jakarta.xml.bind-api</artifactId>
+				<version>4.0.2</version>
+			</dependency>
+
+			<!-- WebADE Rest -->
+
+			<dependency>
+				<groupId>ca.bc.gov.webade</groupId>
+				<artifactId>webade-rest-client</artifactId>
+				<version>1.5.0-SNAPSHOT</version>
+			</dependency>
+
+			<dependency>
+				<groupId>ca.bc.gov.nrs.common</groupId>
+				<artifactId>nrs-common-rest-client</artifactId>
+				<version>2.1.0</version>
+			</dependency>
+
+
+			<!-- WebADE  -->
+			<dependency>
+				<groupId>ca.bc.gov.webade</groupId>
+				<artifactId>webade-spring-bootstrap-support</artifactId>
+				<version>1.1.0.0</version>
+			</dependency>
+
+			<!-- Webade OAUTH2 -->
+			<dependency>
+				<groupId>ca.bc.gov.webade</groupId>
+				<artifactId>webade-oauth2-common</artifactId>
+				<version>1.7.0</version>
+			</dependency>
+			<dependency>
+				<groupId>ca.bc.gov.webade</groupId>
+				<artifactId>webade-oauth2-rest-token-client</artifactId>
+				<version>1.7.0</version>
+			</dependency>
+			<dependency>
+				<groupId>ca.bc.gov.webade</groupId>
+				<artifactId>webade-oauth2-test-support</artifactId>
+				<version>1.7.0</version>
+			</dependency>
+			<dependency>
+				<groupId>ca.bc.gov.nrs.wfone.common</groupId>
+				<artifactId>wfone-common-webade-oauth2</artifactId>
+				<version>1.5.0</version>
+			</dependency>
+			<dependency>
+				<groupId>ca.bc.gov.nrs.wfone.common</groupId>
+				<artifactId>wfone-common-webade-oauth2-test</artifactId>
+				<version>1.5.0</version>
+			</dependency>
+
+
+			<!-- Spring -->
+			<dependency>
+				<groupId>org.springframework</groupId>
+				<artifactId>spring-core</artifactId>
+				<version>6.2.1</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework</groupId>
+				<artifactId>spring-beans</artifactId>
+				<version>6.2.1</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework</groupId>
+				<artifactId>spring-aop</artifactId>
+				<version>6.2.1</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework</groupId>
+				<artifactId>spring-context</artifactId>
+				<version>6.2.1</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework</groupId>
+				<artifactId>spring-web</artifactId>
+				<version>6.2.1</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework</groupId>
+				<artifactId>spring-webmvc</artifactId>
+				<version>6.2.1</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework</groupId>
+				<artifactId>spring-jdbc</artifactId>
+				<version>6.2.1</version>
+			</dependency>
+
+			<!-- Spring Security -->
+			<dependency>
+				<groupId>org.springframework.security</groupId>
+				<artifactId>spring-security-core</artifactId>
+				<version>6.2.1</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework.security</groupId>
+				<artifactId>spring-security-web</artifactId>
+				<version>6.2.1</version>
+			</dependency>
+			<dependency>
+				<groupId>org.springframework.security</groupId>
+				<artifactId>spring-security-config</artifactId>
+				<version>6.2.1</version>
+			</dependency>
+
+			<!-- Spring Security OAuth -->
+			<dependency>
+				<groupId>org.springframework.security</groupId>
+				<artifactId>spring-security-oauth2-client</artifactId>
+				<version>6.2.1</version>
+			</dependency>
+
+			<dependency>
+				<groupId>org.springframework.security</groupId>
+				<artifactId>spring-security-oauth2-resource-server</artifactId>
+				<version>6.2.1</version>
+			</dependency>
+
+			<dependency>
+				<groupId>org.tuckey</groupId>
+				<artifactId>urlrewritefilter</artifactId>
+				<version>5.1.1</version>
+			</dependency>
+
+			<dependency>
+				<groupId>jakarta.servlet</groupId>
+				<artifactId>jakarta.servlet-api</artifactId>
+				<version>6.0.0</version>
+			</dependency>
+
+			<dependency>
+				<groupId>com.fasterxml.jackson.core</groupId>
+				<artifactId>jackson-databind</artifactId>
+				<version>2.15.3</version>
+			</dependency>
+
+			<!-- Logging -->
+			<dependency>
+				<groupId>org.slf4j</groupId>
+				<artifactId>slf4j-api</artifactId>
+				<version>1.7.36</version>
+			</dependency>
+			<dependency>
+				<groupId>org.slf4j</groupId>
+				<artifactId>jcl-over-slf4j</artifactId>
+				<version>1.7.36</version>
+			</dependency>
+
+			<dependency>
+				<groupId>org.apache.logging.log4j</groupId>
+				<artifactId>log4j-core</artifactId>
+				<version>2.24.2</version>
+			</dependency>
+			<dependency>
+				<groupId>org.apache.logging.log4j</groupId>
+				<artifactId>log4j-slf4j-impl</artifactId>
+				<version>2.24.2</version>
+			</dependency>
+			<dependency>
+				<groupId>org.apache.logging.log4j</groupId>
+				<artifactId>log4j-api</artifactId>
+				<version>2.24.2</version>
+			</dependency>
+			
+		</dependencies>
+	</dependencyManagement>
+</project>
